@@ -160,7 +160,9 @@
           ${section.provisionalExtra ? `<div class="mini-warning">${esc(section.provisionalExtra)}</div>` : ''}
         </div>
         ${sectionExplorerShell(id, section.explorer)}
+        ${section.explorer2 ? `<div class="subheading"><h3>By the end of Year 2</h3></div>${sectionExplorerShell(id+"-year2", section.explorer2)}` : ''}
         <div class="measure-grid ${id === 'eyfs' ? 'eyfs-single-measure' : ''}">${section.measures.map(measureCard).join('')}</div>
+        ${section.areas ? `<div class="subheading"><h3>2026 areas of learning</h3></div><div class="measure-grid">${section.areas.map(([name,school,national])=>`<article class="measure-card"><h3>${esc(name)}</h3>${barRows({school:[null,null,school],national:[null,null,national],unit:"%"})}</article>`).join("")}</div>` : ''}
         ${section.scaled ? `<div class="subheading"><span>Average scaled scores</span><h3>Another way to read attainment at KS2</h3></div><div class="measure-grid scaled-grid">${section.scaled.map(scaledCard).join('')}</div>` : ''}
         <details class="commentary reveal">
           <summary><span>${esc(section.commentaryTitle || 'Headteacher commentary')}</span><span aria-hidden="true">+</span></summary>
@@ -171,7 +173,7 @@
 
   document.querySelectorAll('[data-phase-explorer]').forEach(root => {
     const id = root.dataset.phaseExplorer;
-    const explorer = data.sections[id] && data.sections[id].explorer;
+    const explorer = id === "phonics-year2" ? data.sections.phonics.explorer2 : data.sections[id]?.explorer;
     if (!explorer) return;
     const first = Object.keys(explorer.groups)[0];
     renderPhaseGroup(root, explorer, first);
@@ -242,7 +244,7 @@
       </div>
       <div class="why-matters">
         <span class="script-label">Why does this matter?</span>
-        <p>Percentages are easier to interpret when you can see who is included. The cohort size is always shown here so that a group of three pupils is not read in the same way as a cohort of forty.</p>
+        <p>Percentages are easier to interpret when you can see who is included. The cohort size is always shown here so that smaller groups are not read in the same way as the whole cohort.</p>
       </div>
     `;
   };

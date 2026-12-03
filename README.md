@@ -89,3 +89,6 @@ Build 10g final:
 - bumped local asset cache versions to ?v=10g
 
 Build 10h: October 2026 Camden Learning phonics booklet. Updated Year 1 SEND/disadvantaged subgroup figures and 2026 national phonics comparators. Year 2 subgroup source: all 60 (93%), SEND 17 (88%), disadvantaged 30 (93%). Year 2 explorer not added; retain for future expansion.
+
+## Build 11 — December 2026
+Updated EYFS trends and national comparisons, Year 2 phonics explorer, MTC eligible-pupil full marks and national comparators. Confirmed KS2 cohort of 40 retained. Removed pending notices and very small mobility group from public data. Progress scores deferred pending validation. September school context retained pending updated confirmed figures.
