@@ -99,15 +99,12 @@
     </div>`;
   };
 
-  const phaseMetricRow = (m) => {
-    const isPercent = (m.unit || '') === '%';
-    const width = isPercent ? Math.max(0, Math.min(100, Number(m.value) || 0)) : Math.max(0, Math.min(100, ((Number(m.value) || 0) / 25) * 100));
-    return `<div class="profile-row phase-profile-row">
-      <span>${esc(m.label)}</span>
-      <div class="profile-track"><i style="width:${width}%"></i></div>
-      <strong>${fmt(m.value,m.unit || '')}</strong>
-    </div>`;
+  const comparisonMetric = (label, value, national, unit='%', nationalLabel='National') => {
+    const max = unit.includes('/ 25') ? 25 : 100;
+    const row = (name,v,cls) => `<div class="comparison-row ${cls}"><span>${esc(name)}</span><div class="profile-track"><i style="width:${v == null ? 0 : Math.max(0,Math.min(100,v/max*100))}%"></i></div><strong>${v == null ? 'N/A' : fmt(v,unit)}</strong></div>`;
+    return `<div class="comparison-metric"><h4>${esc(label)}</h4>${row('KCA',value,'kca')}${row(nationalLabel,national,'national')}${national == null ? '<small>Matching national data unavailable in source booklet.</small>' : ''}</div>`;
   };
+  const phaseMetricRow = m => comparisonMetric(m.label,m.value,m.national,m.unit,m.nationalLabel);
 
   const renderPhaseGroup = (root, explorer, key) => {
     const g = explorer.groups[key];
@@ -125,7 +122,7 @@
         </div>
         <div class="cohort-profile-card">
           <div class="profile-title"><strong>2026 outcome profile</strong><span>selected pupil group</span></div>
-          ${g.metrics.map(phaseMetricRow).join('')}
+          ${g.metrics.map(phaseMetricRow).join('')}${g.metrics.some(m=>m.nationalLabel) ? '<p class="comparison-note">National FSM is a proxy, not an identical disadvantage definition.</p>' : ''}
         </div>
       </div>
       <div class="why-matters phase-why-matters">
@@ -202,13 +199,6 @@
     `;
   };
 
-  const profileRow = (label, value) => `
-    <div class="profile-row">
-      <span>${esc(label)}</span>
-      <div class="profile-track"><i style="width:${value}%"></i></div>
-      <strong>${value}%</strong>
-    </div>`;
-
   const renderGroup = (key) => {
     const g = explorer.groups[key];
     const p = g.profile;
@@ -225,7 +215,7 @@
         </div>
         <div class="cohort-profile-card">
           <div class="profile-title"><strong>2026 strength profile</strong><span>expected standard+</span></div>
-          ${Object.entries(p).map(([k,v]) => profileRow(labels[k], v)).join('')}
+          ${Object.entries(p).map(([k,v]) => comparisonMetric(labels[k], v, g.nationalProfile[k])).join('')}
         </div>
       </div>
       <div class="cohort-trend-card">
@@ -238,7 +228,7 @@
             <div class="cohort-year">
               <span>${year}</span>
               <strong>${g.combinedTrend[i]}%</strong>
-              <small>${g.cohortTrend[i]} pupils</small>
+              <small>${g.cohortTrend[i]} pupils</small><div class="national-trend">National: ${g.nationalTrend[i] == null ? "N/A" : g.nationalTrend[i]+"%"}</div>
             </div>`).join('')}
         </div>
       </div>

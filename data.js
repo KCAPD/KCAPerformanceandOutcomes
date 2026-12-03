@@ -157,7 +157,8 @@ window.KCA_DATA = {
               {
                 "label": "Good Level of Development",
                 "value": 77,
-                "unit": "%"
+                "unit": "%",
+                "national": 72
               }
             ],
             "note": "Whole Reception cohort."
@@ -170,7 +171,8 @@ window.KCA_DATA = {
               {
                 "label": "Good Level of Development",
                 "value": 53,
-                "unit": "%"
+                "unit": "%",
+                "national": null
               }
             ],
             "note": "Combined outcome for pupils with SEND, calculated from the November 2026 source counts."
@@ -183,7 +185,9 @@ window.KCA_DATA = {
               {
                 "label": "Good Level of Development",
                 "value": 69,
-                "unit": "%"
+                "unit": "%",
+                "national": 55,
+                "nationalLabel": "National FSM (proxy)"
               }
             ],
             "note": "‘Disadvantaged’ is the Department for Education reporting category used in the source data, not a KCA label."
@@ -263,7 +267,8 @@ window.KCA_DATA = {
               {
                 "label": "Meeting the expected standard",
                 "value": 78,
-                "unit": "%"
+                "unit": "%",
+                "national": 80
               }
             ],
             "note": "Whole Year 1 cohort."
@@ -276,7 +281,8 @@ window.KCA_DATA = {
               {
                 "label": "Meeting the expected standard",
                 "value": 42,
-                "unit": "%"
+                "unit": "%",
+                "national": 46
               }
             ],
             "note": "National SEND comparator: 46%. October 2026 Camden Learning booklet."
@@ -289,7 +295,8 @@ window.KCA_DATA = {
               {
                 "label": "Meeting the expected standard",
                 "value": 82,
-                "unit": "%"
+                "unit": "%",
+                "national": 68
               }
             ],
             "note": "National disadvantaged comparator: 68%. October 2026 Camden Learning booklet."
@@ -341,7 +348,8 @@ window.KCA_DATA = {
               {
                 "label": "Meeting the expected standard",
                 "value": 93,
-                "unit": "%"
+                "unit": "%",
+                "national": 89
               }
             ],
             "note": "National comparator: 89%. October 2026 Camden Learning booklet."
@@ -354,7 +362,8 @@ window.KCA_DATA = {
               {
                 "label": "Meeting the expected standard",
                 "value": 88,
-                "unit": "%"
+                "unit": "%",
+                "national": 62
               }
             ],
             "note": "October 2026 Camden Learning booklet."
@@ -367,7 +376,8 @@ window.KCA_DATA = {
               {
                 "label": "Meeting the expected standard",
                 "value": 93,
-                "unit": "%"
+                "unit": "%",
+                "national": 81
               }
             ],
             "note": "National comparator: 81%. October 2026 Camden Learning booklet."
@@ -391,12 +401,14 @@ window.KCA_DATA = {
               {
                 "label": "Average mark",
                 "value": 21.1,
-                "unit": " / 25"
+                "unit": " / 25",
+                "national": 21.6
               },
               {
                 "label": "Full marks (25/25)",
                 "value": 33,
-                "unit": "%"
+                "unit": "%",
+                "national": 42
               }
             ],
             "note": "19 of 57 eligible pupils achieved full marks; 56 pupils took the check (98%)."
@@ -409,12 +421,14 @@ window.KCA_DATA = {
               {
                 "label": "Average mark",
                 "value": 21.2,
-                "unit": " / 25"
+                "unit": " / 25",
+                "national": 20
               },
               {
                 "label": "Full marks (25/25)",
                 "value": 33,
-                "unit": "%"
+                "unit": "%",
+                "national": 32
               }
             ],
             "note": "National disadvantaged average: 20.0; full marks: 32%. November 2026 Camden Learning booklet."
@@ -654,7 +668,18 @@ window.KCA_DATA = {
           40
         ],
         "headline": "A strong overall 2026 picture",
-        "commentary": "Expected-standard outcomes are above the current national figure in reading, writing, mathematics and the combined measure."
+        "commentary": "Expected-standard outcomes are above the current national figure in reading, writing, mathematics and the combined measure.",
+        "nationalProfile": {
+          "reading": 75,
+          "writing": 73,
+          "maths": 75,
+          "combined": 63
+        },
+        "nationalTrend": [
+          61,
+          62,
+          63
+        ]
       },
       "disadvantaged": {
         "label": "Disadvantaged pupils",
@@ -677,7 +702,18 @@ window.KCA_DATA = {
           21
         ],
         "headline": "Improvement, with more to do",
-        "commentary": "The combined expected-standard outcome rose from 32% in 2025 to 52% in 2026. Reading is the strongest of the three subjects for this group, while writing and mathematics remain priorities."
+        "commentary": "The combined expected-standard outcome rose from 32% in 2025 to 52% in 2026. Reading is the strongest of the three subjects for this group, while writing and mathematics remain priorities.",
+        "nationalProfile": {
+          "reading": 63,
+          "writing": 60,
+          "maths": 62,
+          "combined": 48
+        },
+        "nationalTrend": [
+          46,
+          48,
+          48
+        ]
       },
       "send": {
         "label": "SEND pupils",
@@ -700,7 +736,18 @@ window.KCA_DATA = {
           22
         ],
         "headline": "Ambition and inclusion together",
-        "commentary": "In 2026, 73% of pupils with SEND reached the expected standard in both reading and writing, 68% in mathematics and 64% across the combined measure. The source dataset reports this cohort as ‘All SEN pupils’; it includes pupils with a wide range of needs and starting points."
+        "commentary": "In 2026, 73% of pupils with SEND reached the expected standard in both reading and writing, 68% in mathematics and 64% across the combined measure. The source dataset reports this cohort as ‘All SEN pupils’; it includes pupils with a wide range of needs and starting points.",
+        "nationalProfile": {
+          "reading": 43,
+          "writing": 34,
+          "maths": 42,
+          "combined": 26
+        },
+        "nationalTrend": [
+          22,
+          24,
+          26
+        ]
       },
       "afterY1": {
         "label": "Joined after Year 1",
@@ -723,7 +770,18 @@ window.KCA_DATA = {
           18
         ],
         "headline": "Strong outcomes for pupils who joined later",
-        "commentary": "The source analysis defines this group as pupils who were on roll after September of Year 1. In 2026, this group achieved 78% combined and 83% in reading — a strong outcome for pupils who did not experience their entire primary journey at KCA."
+        "commentary": "The source analysis defines this group as pupils who were on roll after September of Year 1. In 2026, this group achieved 78% combined and 83% in reading — a strong outcome for pupils who did not experience their entire primary journey at KCA.",
+        "nationalProfile": {
+          "reading": null,
+          "writing": null,
+          "maths": null,
+          "combined": null
+        },
+        "nationalTrend": [
+          null,
+          null,
+          null
+        ]
       }
     },
     "mobilityNote": "Mobility refers to pupils on roll after September of Year 1. Very small groups are not displayed separately to protect pupil confidentiality."

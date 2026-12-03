@@ -239,3 +239,6 @@
     text-overflow:ellipsis;
   }
 }
+
+/* Build 12: matched cohort comparisons */
+.comparison-metric{margin:14px 0}.comparison-metric h4{font-size:.85rem;margin:0 0 7px}.comparison-row{display:grid;grid-template-columns:minmax(65px,100px) minmax(40px,1fr) minmax(48px,auto);align-items:center;gap:8px;margin:7px 0;font-size:.78rem}.comparison-row strong{text-align:right;white-space:nowrap}.comparison-row.national .profile-track i{background:#a65b16}.comparison-row.national strong,.national-trend{color:#925016}.comparison-metric small,.comparison-note{font-size:.72rem;color:var(--muted)}.national-trend{font-size:.75rem;font-weight:700;margin-top:8px}

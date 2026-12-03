@@ -92,3 +92,6 @@ Build 10h: October 2026 Camden Learning phonics booklet. Updated Year 1 SEND/dis
 
 ## Build 11 — December 2026
 Updated EYFS trends and national comparisons, Year 2 phonics explorer, MTC eligible-pupil full marks and national comparators. Confirmed KS2 cohort of 40 retained. Removed pending notices and very small mobility group from public data. Progress scores deferred pending validation. September school context retained pending updated confirmed figures.
+
+## Build 12
+Matched national cohort bars for EYFS, phonics, MTC and KS2. EYFS FSM proxy explicitly labelled; unavailable SEND/mobility comparators shown as N/A. KS2 combined trends include national values where supplied.
